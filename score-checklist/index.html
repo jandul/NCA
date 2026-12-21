@@ -414,7 +414,7 @@ Principles and Application. Chapman &amp; Hall/CRC Press.</p>
   </p>
 
 <div style="margin-top: 8px; font-size: 11px; color: #666; line-height: 1.4;">
-  Note: Score 60 is the minimum requirement for a publication. Must-have items are the most important because they determine access to scores 60 and above (all must-haves items must be satisfied). Should-have items score less than must-have items, but more than nice-to-have items. They help to increase scores above 60.
+  Note: Score 60 is the minimum requirement for a publication. Must-have items are the most important because they determine access to scores 60 and above (all must-haves items must be satisfied). Should-have items score less than must-have items, but more than nice-to-have items. They help to increase scores above 60.Tick N/A only when an item&#39;s condition does not apply to the study (for example, items 5 and 38 in a standalone NCA study). N/A items do not count in the score.
 </div>
 
   <div id="scoreBarWrap">
@@ -15495,9 +15495,10 @@ Must-have
 5
 </td>
 <td>
-In multimethod studies, is NCA described and used as an approach with a
-specific perspective on causality and data analysis, and not merely as a
-robustness check or an add-on to other methods (and vice versa).
+In multimethod studies (N/A for standalone NCA), is NCA described and
+used as an approach with a specific perspective on causality and data
+analysis, and not merely as a robustness check or an add-on to other
+methods (and vice versa).
 </td>
 <td>
 In multimethod studies, use and refer to NCA as an approach with a
@@ -15869,9 +15870,10 @@ Are only data transformations that align with NCA employed?
 </td>
 <td>
 Explain whether and how the data were transformed, and whether the
-transformation aligns with NCA. Affine transformations (including linear
-transformation) produces valid results. NCA’s data analysis does not
-require data transformation and non-transformed data are often more
+transformation aligns with NCA. If no transformation was applied, state
+that the original scores were used. Affine transformations (including
+linear transformation) produces valid results. NCA’s data analysis does
+not require data transformation and non-transformed data are often more
 meaningful and better interpretable (e.g., levels of a Likert scale)
 than transformed data. This particularly applies to necessity-in-degree
 and interpretations of specific levels of 𝑋 being necessary for specific
@@ -16494,7 +16496,7 @@ Article: <span class="citation">Köhler &amp; Cortina (<a href="#ref-kohler2023c
       const tds = tr.querySelectorAll('td');
       if (tds.length === 6) {
         const itemNum = parseInt(tds[2].textContent.trim(), 10);
-        const naItems = [4, 10, 12, 15, 16, 18, 19, 27, 31, 34, 38];
+        const naItems = [4, 5, 10, 12, 15, 16, 18, 27, 31, 34, 38];
 
         const greenTd = document.createElement('td');
         greenTd.className = 'tickcell';
