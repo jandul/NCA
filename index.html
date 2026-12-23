@@ -755,7 +755,7 @@
     }
 
     // Load the questions in the background as soon as the landing page opens
-    const faqLoaded = fetch(FAQ_URL)
+    const faqLoaded = fetch(FAQ_URL, { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(t => {
         FAQ_DATA = faqParsePage(t);
@@ -778,7 +778,7 @@
                 '" onchange="faqSync()"> ' + g.title + '</label>';
       });
       box.innerHTML = html;
-      faqSync();
+      faqToggleAll(true);   // start with all groups ticked
     }
 
     function faqGroupBoxes() { return Array.from(document.querySelectorAll('.faq-group-cb')); }
