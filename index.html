@@ -383,31 +383,21 @@
   <div class="modal-overlay" id="aiscore-instructions" onclick="if(event.target===this)closeSub('aiscore-instructions')">
     <div class="modal" style="max-width:580px;max-height:85vh;overflow-y:auto;">
       <h2>About AI-SCoRe</h2>
-      <p style="font-size:13px;color:#888;margin-bottom:18px;">
-        Developers: Jon Bokrantz, Gijs van Biezen, Jan Dul<br>
-        Version 0.0.1 &nbsp;·&nbsp; Date: May 30, 2026
-      </p>
-
-      <h3 class="instr-h3">What is AI-SCoRe?</h3>
-      <p>AI-SCoRe is an extension of the SCoRe checklist for Strengthening (theoretical rigor), Conducting (data and analysis quality), and Reporting (transparency) an empirical NCA study. AI-SCoRe evaluates an empirical NCA study against published guidelines for good practice using generative AI. It consists of a set of instructions for an AI platform such as Claude or ChatGPT to evaluate an uploaded NCA document (manuscript, paper, publication, etc.). The tool identifies potential points of improvement to inspire critical reflection.</p>
-
-      <h3 class="instr-h3">What is the goal of AI-SCoRe?</h3>
-      <p>This tool is intended to help authors improve the quality of their NCA work.</p>
-
-      <h3 class="instr-h3">What are the limitations of AI-SCoRe?</h3>
-      <p>The tool is not perfect and will make errors. Users should not treat its output as a final, authoritative verdict; instead they should always critically evaluate the results. The final judgment remains with the author. Since NCA is a relatively new method and is often applied/described incorrectly, an AI platform may have limited or incorrect background knowledge about NCA and may provide incorrect answers to in-depth follow-up questions. Furthermore, note that due to the stochastic and subjective nature of this tool the output may vary even across assessments of the same document, and that a user's own settings in an AI platform may also affect the output. Less advanced models may produce less reliable output.</p>
-
-      <h3 class="instr-h3">What can AI-SCoRe evaluate?</h3>
-      <p>Authors may want to upload their document (e.g., manuscript) to an AI platform for getting feedback. Following good practice of GenAI use, uploading others' work without explicit permission of the owner may not be appropriate. Users of AI-SCoRe tool upload documents at their own risk. The AI-SCoRe tool itself can be freely used under MIT licence.</p>
-
-      <h3 class="instr-h3">How to use AI-SCoRe for peer review?</h3>
-      <p>The tool can only be used for peer review when consent has been granted by the owner of the document (author, publisher). If you are requested to peer-review a document (e.g., manuscript) and consent was not provided, consider directing the authors towards the interactive checklist or this tool as a means of improving the quality of their work.</p>
-
-      <h3 class="instr-h3">What AI platform accepts AI-SCoRe?</h3>
-      <p>AI-SCoRe comes in two versions: <strong>regular AI-SCoRe</strong> which is a regular prompt for single use in a conversation, and <strong>system AI-SCoRe</strong> which is a reusable stored system prompt for multiple use. AI-SCoRe consists of a set of instructions that are read before acting. The regular prompt AI-SCoRe is fully portable to any LLM with a prompt field including ChatGPT, Claude, Google Gemini, Microsoft Copilot, Perplexity, etc. The system prompt AI-SCoRe is platform-specific. It is currently available as a Skill for Claude. Although it is formatted to be readily imported as a Claude Skill, we have found that the skill files can also be read and used by other AI platforms. (e.g., Codex of OpenAI). Both versions require that the user uploads the document to be evaluated.</p>
-
-      <h3 class="instr-h3">How did we develop AI-SCoRe?</h3>
-      <p>AI-SCoRe was first developed as a system prompt tool using Claude and the "Skills" feature of Anthropic. The SCoRe checklist (<a href="https://jandul.github.io/NCA/score-checklist/" target="_blank" rel="noopener">https://jandul.github.io/NCA/score-checklist/</a>) and the NCA book by Jan Dul (<a href="https://jandul.github.io/nca-book/" target="_blank" rel="noopener">https://jandul.github.io/nca-book/</a>) were used as primary input and to train the tool. We improved the tool by comparing AI-generated evaluations with evaluations by human NCA experts. The final system prompt version was stripped from Claude-specific instructions to make the regular prompt version.</p>
+      <div id="about-aiscore-text">
+        <p>Loading&hellip; If the text does not appear, <a href="https://jandul.github.io/NCA-ai-score/about.html" target="_blank" rel="noopener">open About AI-SCoRe</a>.</p>
+      </div>
+      <script>
+        // Loads the About AI-SCoRe text from about.html in the NCA-ai-score repository.
+        // Change the text there, not here.
+        fetch('/NCA-ai-score/about.html', { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var main = doc.getElementById('about-content');
+            if (main) document.getElementById('about-aiscore-text').innerHTML = main.innerHTML;
+          })
+          .catch(function () { /* keep the link shown above */ });
+      </script>
 
       <div class="modal-actions" style="margin-top:8px;">
         <button class="modal-close" onclick="closeSub('aiscore-instructions')">Close</button>
